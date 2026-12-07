@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>투래블 · 여행 초대</title>
+  <meta property="og:title" content="같이 여행 일정 짜요!">
+  <meta property="og:description" content="초대 링크를 눌러 앱에서 여행에 참여하세요.">
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; margin: 0; padding: 32px 20px; color: #111; background: #fff; }
+    main { max-width: 420px; margin: 0 auto; display: grid; gap: 16px; }
+    h1 { font-size: 24px; margin: 0; }
+    p { color: #555; line-height: 1.6; margin: 0; }
+    a.btn { display: block; text-align: center; padding: 14px; border-radius: 12px; background: #1F6FEB; color: #fff; text-decoration: none; font-weight: 700; }
+    a.btn.secondary, button.btn { background: #F0F0F3; color: #111; }
+    button.btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+    .help { display: grid; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid #E5E5EA; }
+    @media (prefers-color-scheme: dark) { body { background: #000; color: #fff; } p { color: #B0B4BA; } a.btn.secondary, button.btn { background: #212225; color: #fff; } .help { border-top-color: #2C2C2E; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>여행에 초대받았어요</h1>
+    <p>앱이 설치되어 있으면 바로 열려요. 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+    <a class="btn" id="open">앱에서 열기</a>
+    <a class="btn secondary" id="store">앱 설치하기 (Google Play)</a>
+    <section class="help">
+      <p><b>앱이 열리지 않나요?</b><br>아래 버튼으로 링크를 복사한 뒤, 투래블 앱 › 내 여행 › <b>초대 참여</b>에 붙여넣어 주세요.</p>
+      <button class="btn secondary" id="copy" type="button">초대 링크 복사</button>
+    </section>
+  </main>
+  <script>
+    // 배포 전에 실제 패키지 이름으로 바꾼다 (app.config.js의 ANDROID_PACKAGE와 같아야 함)
+    var PACKAGE = 'com.totravel.app';
+    var token = location.pathname.split('/').filter(Boolean).pop() || '';
+    var safe = encodeURIComponent(token.replace(/[^a-zA-Z0-9]/g, ''));
+    var deepLink = 'totravel://invite/' + safe;
+    var store = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+    document.getElementById('open').href = deepLink;
+    document.getElementById('store').href = store;
+    var copyBtn = document.getElementById('copy');
+    copyBtn.onclick = function () {
+      var link = location.href.split('#')[0];
+      var done = function () { copyBtn.textContent = '복사했어요. 앱에 붙여넣어 주세요'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt('이 링크를 복사해 주세요', link); });
+      else prompt('이 링크를 복사해 주세요', link);
+    };
+    // App Links가 설정된 기기는 이 페이지 대신 앱이 바로 열린다. 아니면 앱 열기를 한 번 시도하고,
+    // 앱이 없으면 스토어로 튕기지 않고 이 페이지에 남아 붙여넣기 안내를 보여 준다.
+    if (/Android/i.test(navigator.userAgent) && safe && location.hash !== '#noapp') {
+      var here = location.href.split('#')[0] + '#noapp';
+      location.href = 'intent://invite/' + safe + '#Intent;scheme=totravel;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
+    }
+  </script>
+</body>
+</html>
