@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>투래블</title>
+    <meta name="description" content="여행지만 검색하면 추천 코스·숙소·일정·정산까지 한 번에." />
+    <meta property="og:title" content="투래블 — 여행 준비, 이제 한 앱에서" />
+    <meta property="og:description" content="여행지만 검색하면 추천 코스·숙소·일정·정산까지 한 번에." />
+    <meta name="theme-color" content="#FAF9FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100F1C" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app/icon-192.png" />
+    <!-- scripts/build-web-app.sh 가 받아 오는 글꼴 (필요한 글자 조각만 내려받는다) -->
+    <link rel="stylesheet" href="/app/vendor/fonts.css" />
+    <script>
+      // GitHub Pages 는 없는 주소를 404.html 로 보낸다. 거기서 ?to= 에 담아 온 원래 주소를 앱이 켜지기 전에 되돌린다.
+      (function () {
+        var to = new URLSearchParams(location.search).get('to');
+        if (!to || to.charAt(0) !== '/' || to.charAt(1) === '/' || to.charAt(1) === '\\') return;
+        var base = location.pathname.replace(/\/(index\.html)?$/, '');
+        try { history.replaceState(null, '', base + to); } catch (e) {}
+      })();
+    </script>
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; background: #FAF9FF; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* 넓은 화면(PC·태블릿)에서는 휴대폰 너비로 가운데에 둔다. 앱과 같은 화면이 그대로 나온다 */
+      @media (min-width: 600px) {
+        body { background: #E9E6F7; }
+        #root { max-width: 480px; margin: 0 auto; box-shadow: 0 0 40px rgba(28, 26, 51, 0.12); position: relative; }
+        /* 창(Modal)은 body 바로 아래에 따로 붙는다. 이것도 같은 너비에 가둔다 */
+        body > div:not(#root) { position: fixed; inset: 0; width: 480px; margin: 0 auto; transform: translateZ(0); pointer-events: none; }
+        body > div:not(#root) > * { pointer-events: auto; }
+      }
+      /* 마우스로는 밀어서 넘길 수 없으니 얇은 스크롤 막대를 보여 준다 */
+      @media (hover: hover) and (pointer: fine) { * { scrollbar-width: thin !important; scrollbar-color: rgba(120, 115, 160, 0.45) transparent; } }
+      @media (prefers-color-scheme: dark) { body { background: #100F1C; } }
+      @media (prefers-color-scheme: dark) and (min-width: 600px) { body { background: #08070F; } }
+    </style>
+  <link rel="icon" href="/app/favicon.ico"/><link rel="preload" href="/app/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css" as="style">
+<link rel="stylesheet" href="/app/_expo/static/css/native-tabs.module-78b0f59737571f455720970791a36bdd.css"></head>
+  <body>
+    <noscript>투래블을 쓰려면 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript>
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-d991aece230b89e58bbe0c36ff89c892.js" defer></script><script src="/app/_expo/static/js/web/entry-64a329e811d7589727d413b5ba925a4b.js" defer></script>
+</body>
+</html>

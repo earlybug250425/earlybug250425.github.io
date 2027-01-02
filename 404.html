@@ -3,62 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>투래블</title>
+  <title>투래블 여행 초대</title>
   <meta property="og:title" content="같이 여행 일정 짜요!">
-  <meta property="og:description" content="초대 링크를 눌러 앱에서 여행에 참여하세요.">
+  <meta property="og:description" content="초대 링크를 눌러 앱이나 웹에서 여행에 참여하세요.">
+  <script>
+    // GitHub Pages 는 없는 주소를 모두 이 파일로 보낸다.
+    // 1) /app/... : 웹 버전의 화면 주소. 주소를 담아 웹 버전 첫 페이지로 보내면 거기서 되살린다 (public/index.html)
+    // 2) /invite/<토큰> : 아래에서 "앱에서 보기 / 웹에서 보기"를 고르게 한다
+    // 3) 그 밖 : 홈으로. 사이트가 도메인 바로 아래에 있다. github.io/<저장소>/ 아래로 옮기면 '/' 들을 바꾼다.
+    (function () {
+      var p = location.pathname;
+      if (p.indexOf('/app/') === 0) location.replace('/app/?to=' + encodeURIComponent(p.slice(4) + location.search + location.hash));
+      else if (!/^\/invite\/[0-9a-zA-Z]+\/?$/.test(p)) location.replace('/');
+    })();
+  </script>
   <style>
-    body { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; margin: 0; padding: 32px 20px; color: #111; background: #fff; }
-    main { max-width: 420px; margin: 0 auto; display: grid; gap: 16px; }
-    h1 { font-size: 24px; margin: 0; }
-    p { color: #555; line-height: 1.6; margin: 0; }
-    a.btn { display: block; text-align: center; padding: 14px; border-radius: 12px; background: #1F6FEB; color: #fff; text-decoration: none; font-weight: 700; }
-    a.btn.secondary, button.btn { background: #F0F0F3; color: #111; }
-    button.btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
-    .help { display: grid; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid #E5E5EA; }
-    @media (prefers-color-scheme: dark) { body { background: #000; color: #fff; } p { color: #B0B4BA; } a.btn.secondary, button.btn { background: #212225; color: #fff; } .help { border-top-color: #2C2C2E; } }
+    :root { --bg: #FAF9FF; --card: #fff; --text: #1C1A33; --sub: #5E5B7A; --line: #E6E3F3; --tint: #4B3FD6; --soft: #ECEAFD; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #100F1C; --card: #191829; --text: #F1F0FA; --sub: #AAA7C4; --line: #2D2B45; --tint: #8A80FF; --soft: #262356; } }
+    body { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; margin: 0; padding: 40px 20px; color: var(--text); background: var(--bg); word-break: keep-all; }
+    main { max-width: 420px; margin: 0 auto; display: grid; gap: 14px; }
+    img { border-radius: 18px; }
+    h1 { font-size: 25px; margin: 6px 0 0; letter-spacing: -0.5px; }
+    p { color: var(--sub); line-height: 1.6; margin: 0; }
+    .pick { display: grid; gap: 4px; padding: 18px; border-radius: 18px; text-decoration: none; background: var(--card); border: 1.5px solid var(--line); color: var(--text); }
+    .pick b { font-size: 18px; }
+    .pick span { color: var(--sub); font-size: 14px; line-height: 1.5; }
+    .pick.main { background: #4B3FD6; border-color: #4B3FD6; color: #fff; }
+    .pick.main span { color: rgba(255,255,255,0.85); }
+    .pick:focus-visible, button:focus-visible { outline: 3px solid #FF8A3D; outline-offset: 2px; }
+    .note { padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 14px; }
+    .help { display: grid; gap: 10px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+    button { padding: 13px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; background: var(--soft); color: var(--tint); }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main>
+    <img src="/assets/icon.png" alt="" width="64" height="64">
     <h1>여행에 초대받았어요</h1>
-    <p>앱이 설치되어 있으면 바로 열려요. 열리지 않으면 아래 버튼을 눌러 주세요.</p>
-    <a class="btn" id="open">앱에서 열기</a>
-    <a class="btn secondary" id="store">앱 설치하기 (Google Play)</a>
+    <p>어디에서 볼까요? 둘 다 같은 여행이 열려요.</p>
+    <p class="note" id="noapp" hidden>이 휴대폰에는 투래블 앱이 없어요. Google Play 출시를 준비하고 있으니, 지금은 <b>웹에서 보기</b>로 참여해 주세요.</p>
+    <a class="pick main" id="app" hidden><b>앱에서 보기</b><span>투래블 앱이 있으면 바로 열려요. 알림과 서류함까지 쓸 수 있어요.</span></a>
+    <a class="pick" id="web"><b>웹에서 보기</b><span>설치 없이 이 브라우저에서 바로 열려요.</span></a>
+    <p class="note" id="device" hidden></p>
     <section class="help">
-      <p><b>앱이 열리지 않나요?</b><br>아래 버튼으로 링크를 복사한 뒤, 투래블 앱 › 내 여행 › <b>초대 참여</b>에 붙여넣어 주세요.</p>
-      <button class="btn secondary" id="copy" type="button">초대 링크 복사</button>
+      <p>앱에서 직접 넣으려면 링크를 복사한 뒤 투래블 앱 › 내 여행 › <b>초대 참여</b>에 붙여넣어 주세요.</p>
+      <button id="copy" type="button">초대 링크 복사</button>
     </section>
   </main>
   <script>
-    // 배포 전에 실제 패키지 이름으로 바꾼다 (app.config.js의 ANDROID_PACKAGE와 같아야 함)
-    var PACKAGE = 'com.totravel.app';
-    var parts = location.pathname.split('/').filter(Boolean);
-    var i = parts.indexOf('invite');
-    if (i < 0) {
-      // 초대 링크가 아니면 홈으로. 사이트가 도메인 바로 아래(earlybug250425.github.io)에 있다.
-      // github.io/<저장소>/ 아래로 옮기면 ROOT를 '/<저장소>/'로 바꾼다.
-      var ROOT = '/';
-      if (location.pathname !== ROOT) location.replace(ROOT);
-    }
-    var token = i >= 0 ? (parts[i + 1] || '') : '';
-    var safe = encodeURIComponent(token.replace(/[^a-zA-Z0-9]/g, ''));
-    var deepLink = 'totravel://invite/' + safe;
-    var store = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
-    document.getElementById('open').href = deepLink;
-    document.getElementById('store').href = store;
-    var copyBtn = document.getElementById('copy');
-    copyBtn.onclick = function () {
-      var link = location.href.split('#')[0];
-      var done = function () { copyBtn.textContent = '복사했어요. 앱에 붙여넣어 주세요'; };
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt('이 링크를 복사해 주세요', link); });
-      else prompt('이 링크를 복사해 주세요', link);
-    };
-    // App Links가 설정된 기기는 이 페이지 대신 앱이 바로 열린다. 아니면 앱 열기를 한 번 시도하고,
-    // 앱이 없으면 스토어로 튕기지 않고 이 페이지에 남아 붙여넣기 안내를 보여 준다.
-    if (/Android/i.test(navigator.userAgent) && safe && location.hash !== '#noapp') {
-      var here = location.href.split('#')[0] + '#noapp';
-      location.href = 'intent://invite/' + safe + '#Intent;scheme=totravel;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
-    }
+    (function () {
+      var PACKAGE = 'com.totravel.app'; // app.config.js 의 ANDROID_PACKAGE 와 같아야 한다
+      var token = (location.pathname.split('/')[2] || '').replace(/[^a-zA-Z0-9]/g, '');
+      var $ = function (id) { return document.getElementById(id); };
+      var ua = navigator.userAgent;
+      var here = location.href.split('#')[0];
+      $('web').href = '/app/invite/' + token;
+
+      if (/Android/i.test(ua)) {
+        // 앱이 있으면 초대 화면이 열리고, 없으면 #noapp 을 달고 이 페이지로 돌아온다
+        $('app').hidden = false;
+        $('app').href = 'intent://invite/' + token + '#Intent;scheme=totravel;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(here + '#noapp') + ';end';
+      } else {
+        $('web').className = 'pick main';
+        $('device').hidden = false;
+        $('device').textContent = /iPhone|iPad|iPod/i.test(ua) ? '아이폰 앱은 아직 없어요. 웹에서 똑같이 일정을 짜고 정산할 수 있어요.' : '앱에서 보려면 안드로이드 휴대폰에서 이 링크를 열어 주세요.';
+      }
+      var check = function () {
+        if (location.hash !== '#noapp') return;
+        $('noapp').hidden = false;
+        $('app').className = 'pick';
+        $('web').className = 'pick main';
+      };
+      check();
+      addEventListener('hashchange', check);
+
+      var copyBtn = $('copy');
+      copyBtn.onclick = function () {
+        var done = function () { copyBtn.textContent = '복사했어요. 앱에 붙여넣어 주세요'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(here).then(done, function () { prompt('이 링크를 복사해 주세요', here); });
+        else prompt('이 링크를 복사해 주세요', here);
+      };
+    })();
   </script>
 </body>
 </html>
