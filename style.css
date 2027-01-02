@@ -38,6 +38,7 @@ a:hover { text-decoration: underline; }
 h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 20px; font-weight: 800; }
 .lead { font-size: 18px; line-height: 1.7; opacity: 0.92; max-width: 34em; margin: 0 0 28px; }
 .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badges:last-child { padding-bottom: 56px; }
 .badge-note { margin: 14px 0 0; padding-bottom: 56px; font-size: 14px; opacity: 0.85; }
 .nav-links { display: flex; gap: 20px; }
 .store { display: inline-block; background: rgba(255, 255, 255, 0.95); color: var(--text); font-weight: 700; padding: 14px 22px; border-radius: 14px; }
@@ -91,7 +92,7 @@ h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.2; letter-spacing: -0.03e
   .phone { width: 180px; }
   .phone-back { right: auto; left: 8%; bottom: -60px; }
   .phone-front { right: 8%; }
-  .badge-note { padding-bottom: 8px; }
+  .badge-note, .badges:last-child { padding-bottom: 8px; }
   .features { grid-template-columns: 1fr 1fr; }
   .showcase { grid-template-columns: 1fr 1fr; }
   .showcase > div { grid-column: 1 / -1; order: -1; }
